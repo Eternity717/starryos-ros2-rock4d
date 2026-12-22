@@ -1,4 +1,4 @@
-# 设计方案源文件
+# 基于 StarryOS 的 ROS 2 系统适配与智能视觉跟随系统
 
 [Word 可编辑稿](设计方案（初赛）.docx) · [37 页 PDF](../docs/设计方案（初赛）.pdf) · [系统插图](../docs/figures/rock4d) · [实验图表](../competition/offline_lab/results/figures)
 

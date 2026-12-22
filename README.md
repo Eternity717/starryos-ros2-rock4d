@@ -1,29 +1,35 @@
-# 基于 StarryOS 的 ROS 2 适配与智能视觉跟随系统
+# 基于 StarryOS 的 ROS 2 系统适配与智能视觉跟随系统
 
 2026 年全国大学生计算机系统能力大赛 · 操作系统设计赛 · 华东区域赛 · 操作系统应用开发赛道
 
 **[设计方案 · 37 页](docs/设计方案（初赛）.pdf)　[实车演示 · 35 秒](video/tennis-follow-demo.mp4)　[快速运行](docs/快速运行手册.md)　[实验数据](competition/offline_lab/results/实验记录.md)　[阶段汇报](slides/README.md)**
 
-ROCK 4D 在 RK3576 上识别网球，并根据球心和框宽控制双轮小车。另一条工作线从 ROS 2 后台服务启动时出现的 Errno 92 入手，补齐 TCP 的 SO_LINGER 设置、读取与关闭行为。后台服务负责节点查询，车辆控制由两个 ROS 2 节点独立完成。
+当网球移动到画面左侧，双轮小车如何决定转多少、何时停？这套系统在 ROCK 4D（RK3576）上运行 StarryOS 和 ROS 2 Humble，由板载 NPU 识别网球，控制节点根据球心与框宽调整前进速度和转向。开发者可以通过 ROS 2 命令行查询节点，后台服务与车辆控制分别运行。
 
 ![系统运行路径](docs/figures/rock4d/01-system.png)
 
-## 两项任务的实现与验证
+## 系统设计
 
-| 任务 | 实现入口 | 实测范围与待验证项 |
+| 模块 | 设计与实现 | 源码入口 |
 |---|---|---|
-| 2 · ROS 2 后台服务 | [系统调用](os/StarryOS/kernel/src/syscall/net/opt.rs) · [TCP](net/ax-net/src/tcp.rs) · [回归探针](test-suit/starryos/qemu/system/bugfix-tcp-so-linger/src/main.c) | [Linux 对照](competition/task2-linux-wsl.txt)通过。精简版 QEMU 可启动并查询，停止超时。同镜像停止、重启、再次查询待验证。 |
-| 5 · YOLO 驱动实车 | [双节点与底盘](benchmarks/starry/rock-4d-ros2-follow/README.md) · [速度决策](benchmarks/starry/rock-4d-ros2-follow/rock4d_follow/policy.py) | 有封装前实车录像和[同轮日志](competition/offline_lab/data/run-logs.zip)。运动中断流、断链与实际停轮时间待补证。 |
+| 操作系统兼容性 | 实现 ROS 2 后台服务使用的 TCP SO_LINGER 选项，处理读写、连接关闭与复位错误。 | [系统调用](os/StarryOS/kernel/src/syscall/net/opt.rs) · [TCP](net/ax-net/src/tcp.rs) · [探针](test-suit/starryos/qemu/system/bugfix-tcp-so-linger/src/main.c) |
+| 边缘视觉感知 | 按需读取 UVC 图像，通过 RKNN 执行单类网球模型，恢复检测框坐标并保留采集时间。 | [相机采集](benchmarks/starry/rock-4d-ros2-follow/rock4d_follow/vision.py) · [模型解码](benchmarks/starry/rock-4d-ros2-follow/rock4d_follow/tennis_rknn.py) |
+| 机器人运动控制 | 根据目标偏移和接近程度计算速度，按同一比例限制双轮请求，经 USB CDC 发至 ESP32-C3。 | [控制策略](benchmarks/starry/rock-4d-ros2-follow/rock4d_follow/policy.py) · [双轮分配](benchmarks/starry/rock-4d-ros2-follow/rock4d_follow/esp32.py) |
+| 系统可靠性 | 主控按采集时间判断检测是否过期，底盘独立监视速度命令，超时撤销驱动。 | [控制节点](benchmarks/starry/rock-4d-ros2-follow/rock4d_follow/nodes.py) · [固件补丁](benchmarks/starry/rock-4d-ros2-follow/firmware/esp32-follow-watchdog.patch) |
 
-视觉节点向 `/follow/detections` 发布带采集时间的 String 消息。控制节点发布 `/follow/cmd_vel`（TwistStamped），并通过 USB CDC 向 ESP32-C3 下发双轮请求。检测超时由主控处理，命令中断由固件独立处理。
+视觉节点通过 `/follow/detections` 发布检测结果，控制节点通过 `/follow/cmd_vel` 发布带时间戳的速度消息。部署参数、话题类型和启动命令见[应用手册](benchmarks/starry/rock-4d-ros2-follow/README.md)。
 
-## 一轮实车记录
+## 功能与性能验证
+
+**网络接口**　[Linux 回环实验](competition/task2-linux-wsl.txt)对照普通关闭、零等待复位和带背压的正等待行为。QEMU 记录覆盖后台服务启动与已知节点查询。各版本的测试范围及退出行为见[验证记录](competition/history.md)。
+
+**实车跟随**　下表统计应用封装前的[同轮日志](competition/offline_lab/data/run-logs.zip)。从相机接收完成计时，到主控收到设备应答为止。
 
 | 日志跨度 | 检测 | 完整配对 | 平均采集至回执 | P95 | 非零请求 |
 |---|---|---|---|---|---|
 | 305.16 s | 2,343 | 2,342 | 100.69 ms | 135.51 ms | 506 |
 
-一条空目标记录未匹配到命令。回执表示设备已确认请求，轮端停稳仍需要同步录像或可靠的编码器反馈。[逐帧数据](competition/offline_lab/results/frames.csv)可按采集时间戳查询。
+一条空目标记录未匹配到命令。回执时延衡量指令确认时间，未计入机械制动过程。[逐帧数据](competition/offline_lab/results/frames.csv)可按采集时间戳查询。
 
 ![从采集到设备回执的时延分布](competition/offline_lab/results/figures/02-latency.png)
 
@@ -48,4 +54,4 @@ python3 -B competition/offline_lab/reproduce.py
 | 展示材料 | [实车录像说明与分镜](video/演示视频说明.md) · [课程汇报和讲稿](slides/README.md) |
 | 依赖与复用 | [第三方依赖](docs/THIRD_PARTY.md) · [辅助工具使用说明](docs/AI使用说明.md) · [源码许可证](LICENSE) · [文件校验表](report/SHA256SUMS) |
 
-本仓库以 [ABYTH-hmb 的整合提交](https://github.com/ABYTH-hmb/tgoskits/commit/f7c0e8569e2a38c99c93148744ed4924f207773f) 为源码依据。历史从课程基线快照开始，后续七条提交保留作者、内容和分支关系，提交号见[对照表](report/commits.txt)。完整双任务演示视频及最终镜像复验仍待补充。
+本仓库以 [ABYTH-hmb 的整合提交](https://github.com/ABYTH-hmb/tgoskits/commit/f7c0e8569e2a38c99c93148744ed4924f207773f) 为源码依据。历史从课程基线快照开始，后续七条提交保留作者、内容和分支关系，提交号见[对照表](report/commits.txt)。
