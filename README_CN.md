@@ -4,14 +4,13 @@
 
 <div align="center">
 
-[![Build & Test](https://github.com/rcore-os/tgoskits/actions/workflows/ci.yml/badge.svg)](https://github.com/rcore-os/tgoskits/actions/workflows/ci.yml)
 [![Nightly Benchmarks](https://img.shields.io/badge/nightly-benchmarks-blueviolet.svg)](https://rcore-os.cn/tgoskits/benchmark/)
 [![Rust](https://img.shields.io/badge/edition-2024-orange.svg)](https://www.rust-lang.org/)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](./LICENSE)
 
 </div>
 
-[English](README.md) | 中文
+[参赛工程首页](README.md) | 中文
 
 ## 1. 简介
 
@@ -57,8 +56,8 @@ tgoskits/
 首次体验推荐使用项目容器镜像。镜像内已经包含 Rust 工具链、QEMU 和常用交叉编译依赖，与 CI 环境保持一致：
 
 ```bash
-git clone https://github.com/rcore-os/tgoskits.git
-cd tgoskits
+git clone https://github.com/Eternity717/starryos-ros2-rock4d.git
+cd starryos-ros2-rock4d
 
 docker pull ghcr.io/rcore-os/tgoskits-container:latest
 docker run -it --rm \

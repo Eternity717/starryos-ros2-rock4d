@@ -4,9 +4,6 @@
 
 <div align="center">
 
-[![GitHub stars](https://img.shields.io/github/stars/rcore-os/tgoskits?logo=github)](https://github.com/rcore-os/tgoskits/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/rcore-os/tgoskits?logo=github)](https://github.com/rcore-os/tgoskits/network)
-[![license](https://img.shields.io/github/license/rcore-os/tgoskits)](https://github.com/rcore-os/tgoskits/blob/main/LICENSE.Apache2)
 
 </div>
 
@@ -35,7 +32,7 @@ Recommended environment:
 
 1. Node.js 20 or newer (the minimum declared by `package.json` and Docusaurus; CI uses Node.js 24)
 2. `corepack enable` or a globally installed `yarn`
-3. A local clone of `https://github.com/rcore-os/tgoskits`
+3. A local clone of `https://github.com/Eternity717/starryos-ros2-rock4d`
 
 ### Install Dependencies
 

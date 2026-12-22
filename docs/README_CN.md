@@ -4,13 +4,10 @@
 
 <div align="center">
 
-[![GitHub stars](https://img.shields.io/github/stars/rcore-os/tgoskits?logo=github)](https://github.com/rcore-os/tgoskits/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/rcore-os/tgoskits?logo=github)](https://github.com/rcore-os/tgoskits/network)
-[![license](https://img.shields.io/github/license/rcore-os/tgoskits)](https://github.com/rcore-os/tgoskits/blob/main/LICENSE.Apache2)
 
 </div>
 
-[English](README.md) | 中文
+[参赛工程首页](README.md) | 中文
 
 # 简介
 
@@ -35,7 +32,7 @@
 
 1. Node.js 20 或更高版本（`package.json` 与 Docusaurus 依赖声明的最低版本；CI 使用 Node.js 24）
 2. 执行 `corepack enable`，或自行安装全局 `yarn`
-3. 本地克隆 `https://github.com/rcore-os/tgoskits`
+3. 本地克隆 `https://github.com/Eternity717/starryos-ros2-rock4d`
 
 ### 安装依赖
 
