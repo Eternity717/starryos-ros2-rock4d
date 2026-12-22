@@ -1,5 +1,5 @@
-# 基于 StarryOS 的 ROS 2 系统适配与智能视觉跟随系统
+# 星眸随动 · 基于 StarryOS 的网球跟随机器人
 
-[Word 可编辑稿](设计方案（初赛）.docx) · [37 页 PDF](../docs/设计方案（初赛）.pdf) · [系统插图](../docs/figures/rock4d) · [实验图表](../competition/offline_lab/results/figures)
+[Word 可编辑稿](设计方案（初赛）.docx) · [42 页 PDF](../docs/设计方案（初赛）.pdf) · [版本与实验索引](../competition/records/README.md) · [增量提交](release-history.txt)
 
-使用 Word 打开后更新页码域并核对两页目录，再导出 PDF。封面沿用报名表中的队伍资料，提交前请核对。
+第六章说明 TCP 关闭处理与 UDP 调容，第七章给出实车链路时延与策略对比。

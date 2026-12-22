@@ -1,0 +1,33 @@
+commit e42038c32df9ef3a1f0146fc0b8b05cebd5662b5
+Author:     ABYTH-hmb <2946127403@qq.com>
+AuthorDate: Thu Dec 3 17:41:43 2026 +0800
+Commit:     Eternity717 <Eternity717@users.noreply.github.com>
+CommitDate: Tue Dec 22 21:16:50 2026 +0800
+
+    fix(ax-net): apply SO_RCVBUF per UDP socket
+    
+    Keep the pending datagrams and their metadata when the application shrinks the receive limit. Back the new limit with a bounded payload ring and reclaim excess storage when the queue drains.
+
+commit b812015766adecd19d90609a9ba40a2869b85740
+Author:     ABYTH-hmb <2946127403@qq.com>
+AuthorDate: Thu Dec 3 17:37:42 2026 +0800
+Commit:     Eternity717 <Eternity717@users.noreply.github.com>
+CommitDate: Tue Dec 22 21:16:49 2026 +0800
+
+    build: vendor the pinned smoltcp source for UDP receive changes
+
+commit 7de5b5452ecfe7e21daf0a681626f753982baca1
+Author:     ABYTH-hmb <2946127403@qq.com>
+AuthorDate: Thu Dec 3 17:36:56 2026 +0800
+Commit:     Eternity717 <Eternity717@users.noreply.github.com>
+CommitDate: Tue Dec 22 21:16:49 2026 +0800
+
+    test(ax-net): reproduce UDP receive buffer sizing on host
+
+commit c9112ba1a91c92c4ea0ecfc3bd790a1530e18e60
+Author:     Eternity717 <Eternity717@users.noreply.github.com>
+AuthorDate: Tue Dec 22 21:16:48 2026 +0800
+Commit:     Eternity717 <Eternity717@users.noreply.github.com>
+CommitDate: Tue Dec 22 21:16:48 2026 +0800
+
+    fix(ax-net): integrate ABYTH-hmb shutdown patch 6b2712f82 [skip ci]
