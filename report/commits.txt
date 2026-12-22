@@ -1,0 +1,17 @@
+Upstream SHA -> snapshot SHA (baseline imported, parent hashes remapped)
+62ecd851684228c990bfbb2d05ba9d8dbf5b7cb7 -> 0af1a18019e7928d48430d22f62098aa48619163
+91833851b3499b78556f72b025b3fcf101050a07 -> 3a537e2a56622b1c8887e6b42fa77424a1ba7561
+995b82b3a4692368ea13262ff051610545e42f84 -> 9bec21ace59eb455b2113eb6a47b57b940caeb3b
+c1b2ce1d531f83721d63c5596f945d48f064103c -> 69819a131eb5594dbd6e218f80bf59149735a150
+4925b5ae91efa1f7fbc9fea8825e472c4b1f4b68 -> fef59f66d2757c7dbb4ce937aa356a5882228d3d
+6b26e834b8feabc5385508d9411bf73b8c884757 -> 33dc0e907476382d375eefb7e0d0a5c002a8fc48
+0926f5dd17157f7de2c77e092a4a11bd93f61a91 -> 0de78449408622ef7a953a36d984368926cea5bc
+f7c0e8569e2a38c99c93148744ed4924f207773f -> f0ace18be5cbcdef5b05871dafef3e53bf0f2459
+
+f7c0e8569e2a38c99c93148744ed4924f207773f 2026-12-20T06:02:59+08:00 ABYTH-hmb merge: combine RK3576 course task submissions
+0926f5dd17157f7de2c77e092a4a11bd93f61a91 2026-12-20T06:02:58+08:00 ABYTH-hmb feat(starry): add ROCK 4D ROS 2 tennis following
+6b26e834b8feabc5385508d9411bf73b8c884757 2026-12-13T10:55:16+08:00 ABYTH-hmb fix(ax-net): report TCP resets independently of buffered data
+4925b5ae91efa1f7fbc9fea8825e472c4b1f4b68 2026-12-13T10:55:15+08:00 ABYTH-hmb refactor(starry): delegate explicit descriptor release to FileLike
+c1b2ce1d531f83721d63c5596f945d48f064103c 2026-12-13T10:47:08+08:00 ABYTH-hmb test(starry): exercise queued TCP resets and concurrent final close
+995b82b3a4692368ea13262ff051610545e42f84 2026-12-12T19:17:20+08:00 ABYTH-hmb fix(net): implement TCP SO_LINGER for StarryOS and ROS 2 daemon
+91833851b3499b78556f72b025b3fcf101050a07 2026-12-13T10:44:12+08:00 ABYTH-hmb test(ax-net): simplify the TCP window update check

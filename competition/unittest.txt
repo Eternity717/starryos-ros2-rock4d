@@ -1,0 +1,15 @@
+test_invalid_detection (test_policy.PolicyTest) ... ok
+test_lease_does_not_refresh_from_stale_or_future_stamp (test_policy.PolicyTest) ... ok
+test_missing_near_and_low_confidence (test_policy.PolicyTest) ... ok
+test_refuses_to_initialize_legacy_firmware_without_watchdog (test_uart.UartTest) ... ok
+{"event": "esp32_ready", "time_ns": 1797840886634232061, "chassis": "PTY", "watchdog_ms": 400, "watchdog_trips": 0}
+test_verified_firmware_receives_bounded_motion_and_zero_on_close (test_uart.UartTest) ... ok
+test_reaped_bulk_input_returns_only_transferred_bytes (test_usb_cdc.UsbCdcTest) ... ok
+test_rejects_wrong_product_truncated_configuration_and_duplicate_endpoints (test_usb_cdc.UsbCdcTest) ... ok
+test_selects_cdc_data_endpoints_even_when_jtag_also_has_bulk_endpoints (test_usb_cdc.UsbCdcTest) ... ok
+test_timeout_cancels_pending_transfer_and_closes_session (test_usb_cdc.UsbCdcTest) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.005s
+
+OK

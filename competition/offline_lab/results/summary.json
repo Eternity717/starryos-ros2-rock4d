@@ -1,0 +1,100 @@
+{
+  "sha256": "9d348d8325b02a448a274a0ac114754db9d6a8285be926b98cc2f964d8200d5a",
+  "frames": 2343,
+  "duration": 305.163624,
+  "matched": 2342,
+  "missing": [
+    4189449690134
+  ],
+  "checked": 2342,
+  "changed": 0,
+  "latency": {
+    "to_cmd_ms": {
+      "mean": 95.62,
+      "sd": 24.902,
+      "p50": 78.881,
+      "p95": 129.53,
+      "p99": 157.964,
+      "max": 204.238
+    },
+    "to_ack_ms": {
+      "mean": 5.065,
+      "sd": 1.678,
+      "p50": 4.145,
+      "p95": 8.315,
+      "p99": 8.559,
+      "max": 19.001
+    },
+    "total_ms": {
+      "mean": 100.685,
+      "sd": 24.889,
+      "p50": 84.872,
+      "p95": 135.508,
+      "p99": 161.852,
+      "max": 210.547
+    }
+  },
+  "detection_states": {
+    "target_lost": 829,
+    "tracking": 506,
+    "too_close": 1008
+  },
+  "forward": 357,
+  "turn_left": 96,
+  "turn_right": 322,
+  "fps": 7.675,
+  "targets": 1514,
+  "at_limit": 480,
+  "motor_active": 506,
+  "over_400": 0,
+  "ema": {
+    "moving": 506,
+    "stops": 73,
+    "linear_tv": 8.9695,
+    "angular_tv": 71.0564,
+    "mean_v": 0.0134
+  },
+  "slow": {
+    "moving": 506,
+    "stops": 73,
+    "linear_tv": 4.1694,
+    "angular_tv": 72.0826,
+    "mean_v": 0.00582
+  },
+  "base": {
+    "moving": 506,
+    "stops": 73,
+    "linear_tv": 8.9695,
+    "angular_tv": 72.0826,
+    "mean_v": 0.0134
+  },
+  "trial": {
+    "moving": 406,
+    "stops": 52,
+    "linear_tv": 3.7962,
+    "angular_tv": 56.4329,
+    "mean_v": 0.00549
+  },
+  "checks": {
+    "\u91cd\u590d\u5e27": "\u901a\u8fc7",
+    "\u4e71\u5e8f\u5e27": "\u901a\u8fc7",
+    "\u672a\u6765\u65f6\u95f4\u6233": "\u901a\u8fc7",
+    "\u635f\u574f JSON": "\u901a\u8fc7",
+    "\u96f6\u5bbd\u5ea6": "\u901a\u8fc7",
+    "\u5750\u6807\u8d8a\u754c": "\u901a\u8fc7",
+    "\u975e\u6709\u9650\u503c": "\u901a\u8fc7",
+    "\u4f4e\u7f6e\u4fe1\u5ea6": "\u901a\u8fc7",
+    "\u76ee\u6807\u4e22\u5931": "\u901a\u8fc7",
+    "\u63a5\u8fd1\u9608\u503c": "\u901a\u8fc7",
+    "\u8fc7\u671f\u5e27": "\u901a\u8fc7",
+    "\u65ad\u6d41\u622a\u6b62\u524d\u4fdd\u6301": "\u901a\u8fc7",
+    "\u65ad\u6d41\u5230\u671f\u5f52\u96f6": "\u901a\u8fc7",
+    "\u6362\u5411\u65e0\u53cd\u5411\u6b8b\u7559": "\u901a\u8fc7",
+    "\u4e2d\u5fc3\u6b7b\u533a": "\u901a\u8fc7",
+    "\u5927\u504f\u5dee\u539f\u5730\u8f6c\u5411": "\u901a\u8fc7",
+    "\u505c\u8f66\u4e0e\u6062\u590d\u6ede\u56de": "\u901a\u8fc7",
+    "\u5168\u5e8f\u5217\u901f\u5ea6\u9650\u5e45": "\u901a\u8fc7",
+    "\u539f\u7b56\u7565\u96f6\u901f\u65f6\u5404\u7ec4\u5747\u96f6\u901f": "\u901a\u8fc7",
+    "\u5355\u56e0\u7d20\u9694\u79bb": "\u901a\u8fc7"
+  }
+}
