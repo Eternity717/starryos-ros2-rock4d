@@ -1,122 +1,51 @@
-<h1 align="center">TGOSKits</h1>
+# 基于 StarryOS 的 ROS 2 适配与智能视觉跟随系统
 
-<p align="center">An integrated Rust workspace for operating system and virtualization development</p>
+2026 年全国大学生计算机系统能力大赛 · 操作系统设计赛 · 华东区域赛 · 操作系统应用开发赛道
 
-<div align="center">
+**[设计方案 · 37 页](docs/设计方案（初赛）.pdf)　[实车演示 · 35 秒](video/tennis-follow-demo.mp4)　[快速运行](docs/快速运行手册.md)　[实验数据](competition/offline_lab/results/实验记录.md)　[阶段汇报](slides/README.md)**
 
-[![Build & Test](https://github.com/rcore-os/tgoskits/actions/workflows/ci.yml/badge.svg)](https://github.com/rcore-os/tgoskits/actions/workflows/ci.yml)
-[![Nightly Benchmarks](https://img.shields.io/badge/nightly-benchmarks-blueviolet.svg)](https://rcore-os.cn/tgoskits/benchmark/)
-[![Rust](https://img.shields.io/badge/edition-2024-orange.svg)](https://www.rust-lang.org/)
-[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](./LICENSE)
+ROCK 4D 在 RK3576 上识别网球，并根据球心和框宽控制双轮小车。另一条工作线从 ROS 2 后台服务启动时出现的 Errno 92 入手，补齐 TCP 的 SO_LINGER 设置、读取与关闭行为。后台服务负责节点查询，车辆控制由两个 ROS 2 节点独立完成。
 
-</div>
+![系统运行路径](docs/figures/rock4d/01-system.png)
 
-English | [中文](README_CN.md)
+## 两项任务的实现与验证
 
-## 1. Introduction
+| 任务 | 实现入口 | 实测范围与待验证项 |
+|---|---|---|
+| 2 · ROS 2 后台服务 | [系统调用](os/StarryOS/kernel/src/syscall/net/opt.rs) · [TCP](net/ax-net/src/tcp.rs) · [回归探针](test-suit/starryos/qemu/system/bugfix-tcp-so-linger/src/main.c) | [Linux 对照](competition/task2-linux-wsl.txt)通过。精简版 QEMU 可启动并查询，停止超时。同镜像停止、重启、再次查询待验证。 |
+| 5 · YOLO 驱动实车 | [双节点与底盘](benchmarks/starry/rock-4d-ros2-follow/README.md) · [速度决策](benchmarks/starry/rock-4d-ros2-follow/rock4d_follow/policy.py) | 有封装前实车录像和[同轮日志](competition/offline_lab/data/run-logs.zip)。运动中断流、断链与实际停轮时间待补证。 |
 
-TGOSKits is an integrated repository for operating system and virtualization development. It brings together ArceOS, StarryOS, Axvisor, shared components, platform crates, and driver infrastructure in one workspace. A unified `cargo xtask` entry point is used for build, run, debug, and test workflows, making the repository suitable for component development, cross-system integration, and system-level validation.
+视觉节点向 `/follow/detections` 发布带采集时间的 String 消息。控制节点发布 `/follow/cmd_vel`（TwistStamped），并通过 USB CDC 向 ESP32-C3 下发双轮请求。检测超时由主控处理，命令中断由固件独立处理。
 
-Project site: [https://rcore-os.cn/tgoskits/](https://rcore-os.cn/tgoskits/). To understand the project scope and system relationships, start from the [TGOSKits documentation](https://rcore-os.cn/tgoskits/docs/introduction).
+## 一轮实车记录
 
-## 2. Repository
+| 日志跨度 | 检测 | 完整配对 | 平均采集至回执 | P95 | 非零请求 |
+|---|---|---|---|---|---|
+| 305.16 s | 2,343 | 2,342 | 100.69 ms | 135.51 ms | 506 |
 
-TGOSKits brings multiple standalone subprojects into the root repository through Git Subtree and provides unified entry points for building, running, testing, and documentation. The main directories are:
+一条空目标记录未匹配到命令。回执表示设备已确认请求，轮端停稳仍需要同步录像或可靠的编码器反馈。[逐帧数据](competition/offline_lab/results/frames.csv)可按采集时间戳查询。
 
-```text
-tgoskits/
-├── apps/                      # ArceOS and StarryOS application packages
-├── benchmarks/                # benchmark suites and reports
-├── bootloader/                # UEFI and platform bootloaders
-├── components/                # reusable component crates
-├── container/                 # CI and development container images
-├── drivers/                   # reusable drivers and driver subsystems
-├── fs/                        # filesystem crates
-├── memory/                    # memory-management crates
-├── net/                       # networking crates
-├── os/
-│   ├── arceos/                # ArceOS modular kernel
-│   ├── StarryOS/              # StarryOS Linux-compatible OS
-│   └── axvisor/               # Axvisor Type-I Hypervisor
-├── platforms/                 # platform and board support crates
-├── nixos-tests/               # NixOS integration tests
-├── test-suit/                 # system-level test cases
-├── tools/                     # repository and development tools
-├── virtualization/            # virtualization support crates
-├── xtask/                     # unified root command entry
-├── scripts/                   # repository maintenance, test, and sync scripts
-└── docs/                      # Docusaurus documentation site
-```
+![从采集到设备回执的时延分布](competition/offline_lab/results/figures/02-latency.png)
 
-For subtree synchronization, component layering, and development conventions, see [repository structure and collaboration](https://rcore-os.cn/tgoskits/docs/contributing/repo) and the [architecture overview](https://rcore-os.cn/tgoskits/docs/architecture/overview).
+## 在电脑上复核
 
-## 3. Quick Experience
-
-### 3.1 Environment Setup
-
-For a first run, the recommended path is to use the project container image. It already includes the Rust toolchain, QEMU, and common cross-compilation dependencies, matching the CI environment:
+在 Linux 仓库根目录运行，离线回放需要 Python 3.10 以上、Matplotlib 和中文字体。命令不会启动小车。
 
 ```bash
-git clone https://github.com/rcore-os/tgoskits.git
-cd tgoskits
-
-docker pull ghcr.io/rcore-os/tgoskits-container:latest
-docker run -it --rm \
-  -v "$(pwd)":/workspace \
-  -w /workspace \
-  ghcr.io/rcore-os/tgoskits-container:latest
+(cd benchmarks/starry/rock-4d-ros2-follow && python3 -B -m unittest -v)
+python3 -m pip install -r competition/offline_lab/requirements.txt
+python3 -B competition/offline_lab/reproduce.py
 ```
 
-If you do not use the container, prepare at least Rust, basic build tools, and common QEMU packages. The recommended QEMU version is 11.1.1, matching the container and CI environment; distribution packages are usually enough for quick trials, but switch to the container if a target is missing or behavior differs:
+[离线实验方法](competition/offline_lab/README.md) · [单测记录](competition/unittest.txt) · [系统构建与板端部署](docs/快速运行手册.md) · [TGOSKits 中文说明](README_CN.md)
 
-```bash
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-sudo apt update
-sudo apt install -y cmake make ninja-build pkg-config e2fsprogs fakeroot
-sudo apt install -y qemu-system-arm qemu-system-riscv64 qemu-system-x86
-cargo install cargo-binutils
-```
+## 交付资料与来源
 
-See [quick start overview](https://rcore-os.cn/tgoskits/docs/quickstart/overview) and [CI and container images](https://rcore-os.cn/tgoskits/docs/build/ci) for the full environment guide.
+| 内容 | 入口 |
+|---|---|
+| 工程与历史 | [基线与增量贡献](docs/基础版本与增量贡献.md) · [开发时间线](competition/history.md) · [问题与解决记录](docs/问题与解决记录.md) |
+| 设计与分析 | [可编辑报告](report/README.md) · [同类项目对比](docs/与类似项目对比分析.md) · [工程审查](competition/docs/工程审查记录.md) |
+| 展示材料 | [实车录像说明与分镜](video/演示视频说明.md) · [课程汇报和讲稿](slides/README.md) |
+| 依赖与复用 | [第三方依赖](docs/THIRD_PARTY.md) · [辅助工具使用说明](docs/AI使用说明.md) · [源码许可证](LICENSE) · [文件校验表](report/SHA256SUMS) |
 
-### 3.2 QEMU Verification
-
-First confirm that common QEMU commands are available, preferably matching QEMU 11.1.1 from the container and CI environment:
-
-```bash
-qemu-system-riscv64 --version
-qemu-system-aarch64 --version
-qemu-system-x86_64 --version
-qemu-system-loongarch64 --version
-```
-
-Then use the unified `cargo xtask` entry point to run the three system paths:
-
-```bash
-# ArceOS: run the default Hello World
-cargo xtask arceos qemu --arch aarch64
-
-# StarryOS: prepare rootfs before the first run
-cargo xtask starry rootfs --arch aarch64
-cargo xtask starry qemu --arch aarch64
-
-# Axvisor: run a Hypervisor QEMU scenario
-cargo xtask axvisor qemu --arch aarch64
-```
-
-If you only want the shortest path to a successful run, start with the default ArceOS Hello World app. Pass `--package arceos-shell` when you specifically need the interactive Shell. For more systems, architecture combinations, and QEMU options, see the [quick start overview](https://rcore-os.cn/tgoskits/docs/quickstart/overview) and the [command reference](https://rcore-os.cn/tgoskits/docs/build/commands).
-
-## 4. Contributing
-
-Contributions through issues and pull requests should follow these rules:
-
-1. Claim an issue in the approved quarterly plan and select its owner in `Assignees`.
-2. Develop from `dev` and link each PR to one implementation issue. PRs without a linked issue will not be processed.
-3. Include "current problem", "proposed changes", and "validation" in the PR body. The current problem may quote relevant issue content.
-4. Run the checks needed for the change and record actual results and any unverified scope in the PR.
-
-See the [contribution guide](./docs/community/contributing.md) for quarterly planning, issue decomposition, validation commands, and stable release requirements.
-
-## 5. License
-
-TGOSKits as a whole is licensed under [Apache-2.0](./LICENSE). Some subtree components may include their own license files; if there is any difference, use the license file in the component directory as the source of truth.
+本仓库以 [ABYTH-hmb 的整合提交](https://github.com/ABYTH-hmb/tgoskits/commit/f7c0e8569e2a38c99c93148744ed4924f207773f) 为源码依据。历史从课程基线快照开始，后续七条提交保留作者、内容和分支关系，提交号见[对照表](report/commits.txt)。完整双任务演示视频及最终镜像复验仍待补充。
