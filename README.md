@@ -54,4 +54,4 @@ python3 -B competition/offline_lab/reproduce.py
 | 展示材料 | [实车录像说明与分镜](video/演示视频说明.md) · [课程汇报和讲稿](slides/README.md) |
 | 依赖与复用 | [第三方依赖](docs/THIRD_PARTY.md) · [辅助工具使用说明](docs/AI使用说明.md) · [源码许可证](LICENSE) · [文件校验表](report/SHA256SUMS) |
 
-本仓库以 [ABYTH-hmb 的整合提交](https://github.com/ABYTH-hmb/tgoskits/commit/f7c0e8569e2a38c99c93148744ed4924f207773f) 为源码依据。历史从课程基线快照开始，后续七条提交保留作者、内容和分支关系，提交号见[对照表](report/commits.txt)。
+项目从课程基线开始，分别开发网络接口与视觉跟随模块，再合并验证。各阶段改动和作者见[提交记录](report/commits.txt)。

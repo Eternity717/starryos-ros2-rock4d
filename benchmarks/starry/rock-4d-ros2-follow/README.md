@@ -1,6 +1,6 @@
 # ROCK 4D ROS 2 视觉跟车
 
-本应用对应课程实板任务 5。视觉节点在 RK3576 上采集 UVC 图像并执行 YOLOv8，控制节点根据目标横向位置生成速度指令。开发起点为 `MF-B:rk3576/integration` 的 `62ecd851684228c990bfbb2d05ba9d8dbf5b7cb7`。USB Host 属于前置任务 11。实车运行使用可同时枚举相机与底盘的双 USB Host 测试内核，启动记录的标记为 `ROCK_PEER_E49EE2BB8`。 [视觉跟车 #20](https://github.com/MF-B/tgoskits/issues/20) · [USB 首帧 #7](https://github.com/MF-B/tgoskits/issues/7) · [USB 驱动 #8](https://github.com/MF-B/tgoskits/pull/8)
+本应用对应课程实板任务 5。视觉节点在 RK3576 上采集 UVC 图像并执行 YOLOv8，控制节点根据目标横向位置生成速度指令。开发起点为 `课程基线` 的 `62ecd851684228c990bfbb2d05ba9d8dbf5b7cb7`。USB Host 属于前置任务 11。实车运行使用可同时枚举相机与底盘的双 USB Host 测试内核，启动记录的标记为 `ROCK_PEER_E49EE2BB8`。
 
 ## 1. 识别与控制
 
@@ -15,7 +15,7 @@
 | `rock4d_follow_tennis_rknn`，调试入口为 `rock4d_follow_vision` | `/follow/detections` | `std_msgs/msg/String` | JSON 的 `captured_ns` 和 `target`，目标含归一化的 `center_x`、`width`、`confidence`，空目标为 `null` |
 | `rock4d_follow_controller` | `/follow/cmd_vel` | `geometry_msgs/msg/TwistStamped` | `header.stamp`、`base_link`、`linear.x`（m/s）和 `angular.z`（rad/s） |
 
-坐标正方向遵循 ROS 约定。目标居左时角速度为正，居右时为负。目标接近中线时前进，偏差大时原地转向。目标过近、检测置信度不足和目标消失时发零速。数据队列深度为 1，控制节点忽略过期或倒序帧。 [Humble 发布与订阅](https://github.com/ros2/ros2_documentation/blob/humble/source/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.rst) · [Twist 定义](https://github.com/ros2/common_interfaces/blob/humble/geometry_msgs/msg/Twist.msg)
+坐标正方向遵循 ROS 约定。目标居左时角速度为正，居右时为负。目标接近中线时前进，偏差大时原地转向。目标过近、检测置信度不足和目标消失时发零速。数据队列深度为 1，控制节点忽略过期或倒序帧。
 
 ### 1.2 超时与控制权
 
@@ -81,7 +81,7 @@ wc -c /tmp/first.jpg
 
 ### 3.2 底盘协议与供电
 
-用户确认底盘控制器为 ESP32-C3，软件以课程固件提交 `af71268c708b4554951579f20078ed1a637397d3` 的双通道 UART 协议为参考。该版本已移除断连保护，`firmware/esp32-follow-watchdog.patch` 为本例增加独立速度超时。双轮命令 `0x13` 使用两个大端有符号值，课程实现将 ±100 映射到 ±150 RPM。适配后固件只接受 ±40 以内的双轮目标，并在超时后将两路输出归零。 [课程 UART 协议](https://github.com/chenlongos/esp32_base_control/blob/af71268c708b4554951579f20078ed1a637397d3/PROTOCOL.md)
+用户确认底盘控制器为 ESP32-C3，软件以课程固件提交 `af71268c708b4554951579f20078ed1a637397d3` 的双通道 UART 协议为参考。该版本已移除断连保护，`firmware/esp32-follow-watchdog.patch` 为本例增加独立速度超时。双轮命令 `0x13` 使用两个大端有符号值，课程实现将 ±100 映射到 ±150 RPM。适配后固件只接受 ±40 以内的双轮目标，并在超时后将两路输出归零。
 
 ROCK 4D 的 Pin 8/10 是 Tabby 调试 UART0，不接底盘控制线。可使用基线驱动支持的 CP210x（`10c4:ea60`）提供独立 UART，插到已经验证可枚举的 Host 通路，根据板端实际设备名使用 `/dev/ttyUSB0`。同时使用相机和转接器前先确认两者能并发枚举。ESP32-C3 的实际 RX、TX 和 GND 按扩展板标注与课程硬件核对，交叉连接 TX/RX 并共地。逻辑线使用相容电平，不接转接器 VCC。主板和电机电源按各自规格接入。 [ROCK 4D 调试串口](https://docs.radxa.com/rock4/rock4d/system-config/uart_debug)
 
@@ -145,4 +145,4 @@ trial=$(mktemp -d "$PWD/evidence/trial.XXXXXX")
 
 ## 4. 提交范围
 
-本分支只对应 Issue #20。USB Host 依赖沿用已合入的 PR #8，PR #15 提供同题参考和他人实测。机器本地的 `build/`、`evidence/`、模型、第三方运行库与实车录像属于验收产物。代码提交包含可复用的运行入口、回放、测试与固件补丁。板端结果以当前小车实测为准。 [贡献指南](https://github.com/MF-B/tgoskits/blob/dev/docs/community/contributing.md) · [同题参考 PR #15](https://github.com/MF-B/tgoskits/pull/15)
+本应用依赖课程环境提供的双 USB Host 支持。机器本地的 `build/`、`evidence/`、模型、第三方运行库与实车录像属于验收产物。代码提交包含可复用的运行入口、回放、测试与固件补丁。板端结果以当前小车实测为准。
