@@ -1,0 +1,14 @@
+基于 StarryOS 的 ROS 2 系统适配与智能视觉跟随系统
+文档与答辩材料许可声明
+
+署名：杭州电子科技大学 动启神原队
+项目：https://github.com/Eternity717/starryos-ros2-rock4d
+
+本项目中由参赛团队原创且有权许可的设计说明、答辩材料及配套文档，采用知识共享署名—相同方式共享 4.0 国际许可协议（CC BY-SA 4.0）。
+
+在许可范围内分享或改编时，请适当署名、提供许可链接，并注明是否作出修改。发布改编成果时，须采用相同或兼容的许可协议。完整条款以许可协议法律文本为准。
+
+协议说明：https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans
+法律文本：https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+本声明不改变上游代码、第三方文档、截图、模型、录像、实测资料或其他外部材料的权利归属与原有许可。第三方材料请参照原出处及相应授权。工程源码许可见 LICENSE 和各组件声明。

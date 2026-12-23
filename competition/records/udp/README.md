@@ -2,31 +2,28 @@
 
 第一阶段在 `MF-B/tgoskits` 的 `ee5248cdf` 基线上修复 ChenlongOS 的普通 IPv4 UDP 套接字，使 `SO_RCVBUF` 能独立调整接收容量。代码和回归测试见[修复提交 `16e3f10ed`](https://github.com/ABYTH-hmb/OpenCamp/commit/16e3f10ede764c9857d4d634d09c260f0197cd8a)。提交材料包含[带截图的实验报告](https://github.com/ABYTH-hmb/OpenCamp/blob/dcc777f7486a3d6980f69dc0c931b0c2ae7b88b1/docs/task1/任务一——UDP接收缓冲区按套接字生效实验报告.docx)和[可应用到基线的补丁](https://github.com/ABYTH-hmb/OpenCamp/blob/dcc777f7486a3d6980f69dc0c931b0c2ae7b88b1/docs/task1/task1-udp-rcvbuf.patch)。
 
-## 复现命令
+## 在本仓库复现
 
-在 Linux 宿主机安装 Python 3 和 Rustup 后，从仓库根目录运行回环对照脚本。仓库的 `rust-toolchain.toml` 固定了 `nightly-2026-11-13`。
+在 Linux 主机准备 Python 3、Rustup 和仓库固定的 Rust 工具链。从本仓库根目录运行，前一条命令观察 Linux 回环，后两条分别选择 UDP 调容用例与 ax-net 宿主测试集。
 
 ```bash
-git clone https://github.com/ABYTH-hmb/OpenCamp.git
-cd OpenCamp
 python3 scripts/task1_udp_rcvbuf_linux.py
-```
-
-提交 `dd3e4540e` 包含回归测试和原接收实现。用独立工作树复现两档都读回 64 KiB，预期该项测试的容量断言失败。
-
-```bash
-git worktree add --detach ../OpenCamp-task1-before dd3e4540ecf61470e328988f9f02d3db4a1049fc
-(cd ../OpenCamp-task1-before && cargo test --locked -p ax-net --features host-test --lib udp_receive_capacity -- --nocapture)
-```
-
-在当前仓库根目录先执行两项 UDP 回归，再执行完整的 `ax-net` 宿主单测。
-
-```bash
 cargo test --locked -p ax-net --features host-test --lib udp_receive_capacity -- --nocapture
 cargo test --locked -p ax-net --features host-test --lib
 ```
 
-## 测试结果
+## 上游修改前的对照版本
+
+仅在需要复查旧实现时使用下面的独立目录。原始提交属于 OpenCamp，不能直接在本仓库检出。旧版容量断言预期失败。
+
+```bash
+git clone https://github.com/ABYTH-hmb/OpenCamp.git ../OpenCamp-udp-before
+git -C ../OpenCamp-udp-before switch --detach dd3e4540ecf61470e328988f9f02d3db4a1049fc
+(cd ../OpenCamp-udp-before && cargo test --locked -p ax-net --features host-test --lib udp_receive_capacity -- --nocapture)
+```
+
+## 上游历史测试结果
+
 
 Linux 对照使用 `6.8.0-149-generic` 的回环接口。ChenlongOS 使用 `ax-net` 的宿主内存网卡。每档发送同一批 192 个带序号的 UDP 报文，每个报文的有效载荷为 1,024 字节。接收端均在发送结束后才开始读取。
 
