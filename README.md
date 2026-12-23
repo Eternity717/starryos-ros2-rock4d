@@ -16,7 +16,7 @@
 
 | 材料 | 入口 |
 |---|---|
-| 设计说明书 | [PDF · 44 页](docs/设计方案（初赛）.pdf) · [Word](report/设计方案（初赛）.docx) · [同类项目对比](docs/与类似项目对比分析.md) |
+| 设计说明书 | [PDF · 45 页](docs/设计方案（初赛）.pdf) · [Word](report/设计方案（初赛）.docx) · [同类项目对比](docs/与类似项目对比分析.md) |
 | 演示视频 | [动启神原队 演示视频.mp4（百度网盘）](https://pan.baidu.com/s/1_-5viY1BDKKKy1wFy7cEFw) · 提取码 `3uxk` · [仓库备用版 · 4 分 31 秒](video/demo.mp4) · [视频说明](video/演示视频说明.md) |
 | 答辩材料 | [PPT · 15 页](slides/汇报演示.pptx) · [PDF](slides/汇报演示.pdf) · [逐页讲稿](slides/逐页讲稿.md) |
 | 过程性资料 | [开发过程与证据索引](competition/README.md) · [提交映射](report/commits.txt) · [文件校验表](report/SHA256SUMS) |
