@@ -1,8 +1,8 @@
-# 星眸随动 · 基于 StarryOS 的网球跟随机器人
+# 基于 StarryOS 的网球跟随机器人
 
 2026 年全国大学生计算机系统能力大赛 · 操作系统设计赛 · 华东区域赛 · 操作系统应用开发赛道
 
-**[完整演示 · 4 分 31 秒](video/demo.mp4)　[答辩 PPT](slides/汇报演示.pptx)　[设计方案 · 42 页](docs/设计方案（初赛）.pdf)　[实车演示 · 35 秒](video/tennis-follow-demo.mp4)　[快速运行](docs/快速运行手册.md)　[实验数据](competition/offline_lab/results/实验记录.md)　[阶段汇报](slides/README.md)**
+**[完整演示 · 4 分 31 秒](video/demo.mp4)　[答辩 PPT](slides/汇报演示.pptx)　[设计方案 · 44 页](docs/设计方案（初赛）.pdf)　[实车演示 · 35 秒](video/tennis-follow-demo.mp4)　[快速运行](docs/快速运行手册.md)　[实验数据](competition/offline_lab/results/实验记录.md)　[阶段汇报](slides/README.md)**
 
 当网球移动到画面左侧，双轮小车如何决定转多少、何时停？这套系统在 ROCK 4D（RK3576）上运行 StarryOS 和 ROS 2 Humble，由板载 NPU 识别网球，控制节点根据球心与框宽调整前进速度和转向。开发者可以通过 ROS 2 命令行查询节点，后台服务与车辆控制分别运行。
 
